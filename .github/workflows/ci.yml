@@ -20,6 +20,8 @@ jobs:
 
       - name: Scan for secrets with TruffleHog
         uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --results=verified,unverified,unknown --fail-on-scan-errors
 
       - name: Check patch whitespace
         run: git diff --check "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}"
